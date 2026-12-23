@@ -154,6 +154,8 @@ Tests mock Taxer's HTTP API. They do not call the live site.
 
 `scripts/validate_invoice_pdf.py` checks an exported invoice PDF for the number, dates, line description, quantity, unit label, prices, and currency you pass in. It does not contain a sample invoice. Install its dependency with `uv sync --group automation`.
 
+`scripts/create_gmail_draft_with_attachment.py` is an optional helper that creates a Gmail draft with one PDF attachment. It uses only the Python standard library. Set `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN` before running it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
