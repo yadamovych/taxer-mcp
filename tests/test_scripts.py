@@ -95,3 +95,35 @@ def test_invoice_pdf_check_reports_a_short_period_and_a_missing_line():
         "quantity",
         "billing_period_end_mismatch",
     ]
+
+
+def test_gmail_draft_mime_includes_recipients_body_and_pdf(tmp_path):
+    pdf = tmp_path / "invoice.pdf"
+    pdf.write_bytes(b"%PDF-1.4 test")
+    mime = _load("create_gmail_draft_with_attachment.py").build_raw_mime(
+        to=["billing@example.com"],
+        cc=["copy@example.com"],
+        subject="Invoice 7",
+        body="Please find the invoice attached.",
+        pdf_path=str(pdf),
+        filename="invoice-7.pdf",
+    )
+    text = mime.decode("utf-8")
+
+    assert "To: billing@example.com" in text
+    assert "Cc: copy@example.com" in text
+    assert "Subject: Invoice 7" in text
+    assert "Please find the invoice attached." in text
+    assert 'filename="invoice-7.pdf"' in text
+    assert "Content-Type: application/pdf" in text
+
+
+def test_gmail_draft_requires_env(monkeypatch, capsys):
+    for name in ("GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
+
+    with pytest.raises(SystemExit) as exc:
+        _load("create_gmail_draft_with_attachment.py")._require_env()
+
+    assert exc.value.code == 1
+    assert "GMAIL_CLIENT_ID" in capsys.readouterr().err
