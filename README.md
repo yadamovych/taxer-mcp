@@ -156,6 +156,16 @@ Tests mock Taxer's HTTP API. They do not call the live site.
 
 `scripts/create_gmail_draft_with_attachment.py` is an optional helper that creates a Gmail draft with one PDF attachment. It uses only the Python standard library. Set `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN` before running it.
 
+## Disclaimer
+
+This project is unofficial and independent. It is not affiliated with, endorsed by, or supported by Taxer.ua.
+
+Taxer.ua does not offer a public API. This server interacts with undocumented internal web endpoints using a user-supplied browser session cookie, so endpoints or behavior may change at any time without notice.
+
+You are solely responsible for complying with Taxer.ua's Terms of Use and for safeguarding your session cookies and credentials.
+
+The software is provided "as is" under the MIT License, without warranty of any kind.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
